@@ -1,0 +1,10 @@
+{
+  "select_val_acc": 0.7035928143712575,
+  "lab_test_acc": 0.9957541074395422,
+  "field_test_acc": 0.671,
+  "field_test_photos": 222,
+  "classes": 38,
+  "seed": 42,
+  "arch": "efficientnet_b0",
+  "notes": "select_val_acc: accuracy on 334 held-out PlantDoc field photos, used to pick the epoch. lab_test_acc: PlantVillage lab photos from a random split, inflated by near-duplicates, do NOT quote it as real-world accuracy. field_test_acc: 149/222 PlantDoc test photos never used in training or epoch choice, measured with eval_field.py."
+}

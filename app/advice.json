@@ -1,0 +1,11 @@
+{
+  "_default": "Remove affected leaves, avoid overhead watering, keep tools clean, and ask a local agriculture extension officer before using any chemical treatment.",
+  "_healthy": "No disease detected. Keep watching the plant and check again if you see spots, yellowing or curling.",
+  "Tomato___Late_blight": "Remove and bin infected plants quickly. Avoid wetting leaves. Copper-based fungicides can slow spread; check local guidance.",
+  "Tomato___Early_blight": "Remove lower infected leaves, rotate crops, mulch to stop soil splash, and water at the base.",
+  "Potato___Late_blight": "Destroy infected plants and tubers. Do not compost them. Protect healthy plants with a suitable fungicide.",
+  "Potato___Early_blight": "Remove infected leaves, rotate crops, and keep plants well fed and watered.",
+  "Apple___Apple_scab": "Rake and destroy fallen leaves, prune for airflow, and use a scab-rated fungicide in spring if needed.",
+  "Corn_(maize)___Common_rust_": "Plant resistant hybrids. Fungicide is rarely needed unless infection is heavy early in the season.",
+  "Grape___Black_rot": "Remove mummified fruit and infected leaves, and improve airflow by pruning."
+}

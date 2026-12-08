@@ -1,0 +1,29 @@
+PlantDoc/test_clean/Blueberry leaf/blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg
+PlantDoc/test_clean/Corn Gray leaf spot/IMG_42231.jpg
+PlantDoc/test_clean/Corn leaf blight/2015070295153021.jpg
+PlantDoc/test_clean/Corn leaf blight/corn-gray-leaf-spot-f4.jpg
+PlantDoc/test_clean/Potato leaf early blight/backus-056-potato-blight.jpg
+PlantDoc/test_clean/Potato leaf early blight/earlyblightpotato.jpg
+PlantDoc/test_clean/Potato leaf late blight/1421_0.jpeg_itok=FMtmgePj.jpg
+PlantDoc/test_clean/Potato leaf late blight/5816740026_d42ef24413_Phytophthora-Infestans.jpg
+PlantDoc/test_clean/Potato leaf late blight/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg
+PlantDoc/test_clean/Tomato Septoria leaf spot/early-blight-septoria-ls-fig-3.jpg
+PlantDoc/test_clean/Tomato leaf bacterial spot/07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg
+PlantDoc/test_clean/Tomato leaf bacterial spot/tomato_V8.jpg
+PlantDoc/test_clean/Tomato leaf late blight/18c.jpg
+PlantDoc/test_clean/Tomato leaf yellow virus/tylcv-seminar-1-638.jpg
+PlantDoc/train_clean/Blueberry leaf/blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg
+PlantDoc/train_clean/Corn Gray leaf spot/2015070295153021.jpg
+PlantDoc/train_clean/Corn Gray leaf spot/corn-gray-leaf-spot-f4.jpg
+PlantDoc/train_clean/Corn leaf blight/IMG_42231.jpg
+PlantDoc/train_clean/Potato leaf early blight/1421_0.jpeg_itok=FMtmgePj.jpg
+PlantDoc/train_clean/Potato leaf early blight/5816740026_d42ef24413_Phytophthora-Infestans.jpg
+PlantDoc/train_clean/Potato leaf early blight/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg
+PlantDoc/train_clean/Potato leaf late blight/backus-056-potato-blight.jpg
+PlantDoc/train_clean/Tomato Early blight leaf/earlyblightpotato.jpg
+PlantDoc/train_clean/Tomato Septoria leaf spot/early-blight-septoria-ls-fig-3.jpg
+PlantDoc/train_clean/Tomato Septoria leaf spot/tomato_V8.jpg
+PlantDoc/train_clean/Tomato leaf bacterial spot/bacterial-canker3x2400-2ia1kgd.jpg
+PlantDoc/train_clean/Tomato leaf late blight/late_blight1.jpg
+PlantDoc/train_clean/Tomato leaf late blight/tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg
+PlantDoc/train_clean/Tomato leaf yellow virus/tylcv-seminar-1-638.jpg

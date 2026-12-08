@@ -1,0 +1,13 @@
+PlantVillage-Dataset/
+dataset/
+model/*.pt
+__pycache__/
+.venv/
+*.h5
+PlantDoc/
+model_*/
+model/*.pt
+*.log
+.playwright/
+.claude/settings.local.json
+my_photos/
