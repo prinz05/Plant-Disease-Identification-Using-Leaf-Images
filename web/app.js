@@ -60,7 +60,7 @@ $("form").addEventListener("submit", async (ev) => {
     const res = await fetch("/predict", { method: "POST", body });
     const data = await res.json();
     if (!reduceMotion) await new Promise((done) => setTimeout(done, Math.max(0, 1600 - (performance.now() - t0))));
-    if (!res.ok) throw new Error(data.detail || "Something went wrong.");
+    if (!res.ok) throw new Error(data.detail || "Something went wrong. Try again, or try a different photo.");
     show(data);
     setStatus("");
   } catch (err) {
@@ -89,7 +89,7 @@ function countUp(el, to) {
 function show({ level, results, heatmap }) {
   const top = results[0];
   const label = (r) => `${r.crop} – ${r.disease}`;
-  $("top-name").textContent = level === "high" ? label(top) : level === "likely" ? `Likely: ${label(top)}` : "I’m not sure about this one";
+  $("top-name").textContent = level === "high" ? label(top) : level === "likely" ? `Likely: ${label(top)}` : "Not sure about this one";
   const note = $("top-note");
   if (level !== "unsure") {
     const n = document.createElement("span");

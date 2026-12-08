@@ -4,6 +4,8 @@ Upload a photo of a leaf and get the likely disease, how sure the model is, wher
 
 This started as a 2020 notebook project (`training_model.ipynb`, `resnet50_model.ipynb`, kept in this repo). It was rebuilt with a held-out test on real field photos, because the lab-photo accuracy hides how the model does outside the lab.
 
+![Leaf Doctor landing page](docs/screenshot.jpg)
+
 ## Results
 
 Two kinds of photos are used on purpose:

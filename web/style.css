@@ -32,9 +32,9 @@ body {
 /* Global nav */
 .global-nav { position: sticky; top: 0; z-index: 10; background: var(--black); height: 44px; }
 .global-nav nav { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 44px; display: flex; align-items: center; gap: 28px; }
-.global-nav a { color: #fff; text-decoration: none; font-size: 12px; letter-spacing: -0.12px; opacity: .85; }
+.global-nav a { color: #fff; text-decoration: none; font-size: 12px; letter-spacing: -0.12px; opacity: .85; padding: 13px 0; } /* about 44px tall tap target */
 .global-nav a:hover { opacity: 1; }
-.global-nav .brand { font-size: 19px; font-weight: 400; letter-spacing: -0.374px; margin-right: auto; opacity: 1; }
+.global-nav .brand { font-size: 19px; font-weight: 400; letter-spacing: -0.374px; margin-right: auto; opacity: 1; padding: 0; }
 
 /* Tiles */
 .tile { padding: 96px 24px; }
@@ -106,6 +106,7 @@ form .pill { align-self: center; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
 .result .cap { margin: 0 0 8px; color: var(--muted); } /* the card is pale inside a dark section */
 .result .muted { color: var(--muted); }
+#top-note span { font-variant-numeric: tabular-nums; }
 #top-name:focus { outline: none; } /* programmatic focus only; the heading is not interactive */
 .look { margin: 0 0 20px; display: flex; gap: 16px; align-items: center; }
 .look[hidden] { display: none; }
@@ -122,7 +123,7 @@ form .pill { align-self: center; }
 /* How it works */
 .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-.steps h4 { margin-top: 12px; }
+.steps h3 { margin: 12px 0 8px; font-size: 21px; line-height: 1.19; letter-spacing: .231px; }
 .steps p { margin: 0; color: var(--muted); }
 .note { max-width: 68ch; margin: 40px 0 0; color: var(--muted); font-size: 14px; letter-spacing: -0.224px; }
 
