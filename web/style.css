@@ -104,10 +104,11 @@ form .pill { align-self: center; }
 /* Result: a specimen label card */
 .result { margin-top: 24px; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 28px; text-align: left; animation: fade-up .4s ease-out; } /* replays each time [hidden] is removed */
 @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
-.result .cap { margin: 0 0 8px; }
+.result .cap { margin: 0 0 8px; color: var(--muted); } /* the card is pale inside a dark section */
 .result .muted { color: var(--muted); }
 #top-name:focus { outline: none; } /* programmatic focus only; the heading is not interactive */
 .look { margin: 0 0 20px; display: flex; gap: 16px; align-items: center; }
+.look[hidden] { display: none; }
 .look img { width: 112px; height: 112px; border-radius: 12px; flex: none; object-fit: cover; }
 .alts { list-style: none; margin: 0 0 24px; padding: 0; }
 .alts li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; letter-spacing: -0.224px; }
@@ -116,6 +117,7 @@ form .pill { align-self: center; }
 .advice { background: var(--paper-2); border-radius: 12px; padding: 20px 24px; }
 .advice h4 { font-size: 17px; letter-spacing: -0.374px; margin-bottom: 4px; }
 .advice p { margin: 0; }
+.result .scope { margin: 16px 0 0; }
 
 /* How it works */
 .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
