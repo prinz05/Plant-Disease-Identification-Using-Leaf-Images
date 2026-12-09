@@ -10,7 +10,8 @@ from pathlib import Path
 
 import torch
 import torch.nn as nn
-from torch.utils.data import ConcatDataset, DataLoader, Subset
+from PIL import Image
+from torch.utils.data import ConcatDataset, DataLoader, Dataset, Subset
 from torchvision import datasets, models, transforms
 
 from arch import ARCHS, build
@@ -34,6 +35,19 @@ class FieldPhotos(datasets.ImageFolder):
         return self._pv, {n: self._pv.index(MAP[n]) for n in names}
 
 
+class OtherPhotos(Dataset):
+    """Every jpg in a folder, all labelled as the extra "Other_plant" class."""
+    def __init__(self, root, tf, label):
+        self.files = sorted(Path(root).glob("*.jpg"))
+        self.tf, self.label = tf, label
+
+    def __len__(self):
+        return len(self.files)
+
+    def __getitem__(self, i):
+        return self.tf(Image.open(self.files[i]).convert("RGB")), self.label
+
+
 def split_indices(targets, val=0.1, test=0.1):
     """Seeded, stratified split so every run gives the same train/val/test."""
     rng = random.Random(SEED)
@@ -50,7 +64,7 @@ def split_indices(targets, val=0.1, test=0.1):
     return tr_idx, va_idx, te_idx
 
 
-def make_loaders(data_dir, batch, extra=None, repeat=5):
+def make_loaders(data_dir, batch, extra=None, repeat=5, other=None):
     # Augmentation mimics field conditions: crop, rotation, lighting, blur.
     train_tf = transforms.Compose([
         transforms.RandomResizedCrop(224, scale=(0.6, 1.0)),
@@ -70,18 +84,30 @@ def make_loaders(data_dir, batch, extra=None, repeat=5):
     eval_ds = datasets.ImageFolder(data_dir, eval_tf)
     tr, va, te = split_indices(train_ds.targets)
     mk = lambda ds, idx, shuf: DataLoader(Subset(ds, idx), batch, shuffle=shuf, num_workers=2)
-    train_dl = mk(train_ds, tr, True)
+    classes = list(train_ds.classes)
+    lab_train, lab_val, lab_test = [Subset(train_ds, tr)], [Subset(eval_ds, va)], [Subset(eval_ds, te)]
+    other_val = []
+    if other:  # photos of plants outside the 14 crops, so the model can say "not one of mine"
+        classes.append("Other_plant")
+        o_train, o_eval = OtherPhotos(other, train_tf, len(classes) - 1), OtherPhotos(other, eval_tf, len(classes) - 1)
+        otr, ova, ote = split_indices([0] * len(o_eval))
+        lab_train.append(Subset(o_train, otr))
+        lab_val.append(Subset(o_eval, ova))
+        lab_test.append(Subset(o_eval, ote))
+        other_val = [Subset(o_eval, ova)]
+        print(f"other-plant photos: {len(otr)} train, {len(ova)} val, {len(ote)} test")
+    dl = lambda dss, shuf: DataLoader(ConcatDataset(dss), batch, shuffle=shuf, num_workers=2)
+    train_dl = dl(lab_train, True)
     field_val_dl = None
     if extra:  # real field photos, repeated so they are not drowned out by the lab photos
-        field = FieldPhotos(extra, train_tf, train_ds.classes)
+        field = FieldPhotos(extra, train_tf, classes)
         # 15% of the field photos are held back to choose the best epoch: lab photos are too easy for that.
         f_tr, f_va, _ = split_indices(field.targets, val=0.15, test=0)
-        field_eval = FieldPhotos(extra, eval_tf, train_ds.classes)
-        field_val_dl = mk(field_eval, f_va, False)
+        field_eval = FieldPhotos(extra, eval_tf, classes)
+        field_val_dl = dl([Subset(field_eval, f_va)] + other_val, False)
         print(f"extra field photos: {len(f_tr)} train x{repeat}, {len(f_va)} validation")
-        train_dl = DataLoader(ConcatDataset([Subset(train_ds, tr)] + [Subset(field, f_tr)] * repeat),
-                              batch, shuffle=True, num_workers=2)
-    return train_ds.classes, train_dl, mk(eval_ds, va, False), mk(eval_ds, te, False), field_val_dl
+        train_dl = dl(lab_train + [Subset(field, f_tr)] * repeat, True)
+    return classes, train_dl, dl(lab_val, False), dl(lab_test, False), field_val_dl
 
 
 def evaluate(model, loader, device):
@@ -103,12 +129,13 @@ def main():
     ap.add_argument("--out", default="model")
     ap.add_argument("--extra", help="folder of field photos (PlantDoc train) to add to training")
     ap.add_argument("--extra-repeat", type=int, default=5)
+    ap.add_argument("--other", help="folder of jpgs of non-crop plants, trained as an Other_plant class")
     ap.add_argument("--arch", default="mobilenet_v2", choices=list(ARCHS))
     a = ap.parse_args()
 
     torch.manual_seed(SEED)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    classes, train_dl, val_dl, test_dl, field_val_dl = make_loaders(a.data, a.batch, a.extra, a.extra_repeat)
+    classes, train_dl, val_dl, test_dl, field_val_dl = make_loaders(a.data, a.batch, a.extra, a.extra_repeat, a.other)
 
     model = build(a.arch, len(classes), pretrained=True).to(device)
 
