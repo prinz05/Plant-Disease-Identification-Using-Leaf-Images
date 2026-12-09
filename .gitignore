@@ -11,3 +11,4 @@ model/*.pt
 .playwright/
 .claude/settings.local.json
 my_photos/
+other_plant_src/
