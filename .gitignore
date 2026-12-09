@@ -12,3 +12,4 @@ model/*.pt
 .claude/settings.local.json
 my_photos/
 other_plant_src/
+.claude/skills/
